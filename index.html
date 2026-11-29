@@ -408,6 +408,11 @@ body[data-view="reg"] .pager .btn:not(.primary),body[data-view="full"] .secnav .
 
 .groups .ghead.ghead-under{flex-direction:column;align-items:center;text-align:center;gap:9px;padding:4px 0 3px}
 
+
+.answer{margin:6px 0 22px}
+.answer .answer-actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 22px 0}
+.answer-lead{margin:0 0 6px}
+@media(max-width:700px){.answer .answer-actions{margin-inline:12px}}
 mark.qhit{background:#fff3c4;color:inherit;border-radius:3px;padding:0 1px}
 
 #app .layout>.toc{top:calc(var(--toph,0px) + 12px);max-height:calc(100vh - var(--toph,0px) - 30px)}
@@ -1116,6 +1121,7 @@ const SYN=[
   [/רופא|רופאה/, ['רופא','רופאה','תעסוקתית'],.6],
   [/מעסיק|מעביד|בעל מפעל|מנהל/, ['מעביד','מעסיק','מחזיק'],.8],
   [/צעיר|נוער|קטין|גיל/, ['נער','קטין','גיל'],.6],
+  [/פרש|פרישה|לשעבר|עזב|סיים לעבוד|הפסיק לעבוד|סיום העבודה|אחרי שסיים|גמלאי|פנסיונר/, ['לשעבר','מעקב','סיום','הפסקת'],.9],
 ];
 let SIDX=null;
 function buildIndex(){
@@ -1183,17 +1189,91 @@ function search(q){
     if(phrase.length>=3&&hnorm(d.title+' '+d.text).replace(/\s+/g,' ').includes(phrase)) score*=1.8;
     res.push({d,score});
   }
+  const subj=detectSubject(terms); TERMS_LAST=terms;
+  if(subj.length) for(const x of res) if(subj.includes(x.d.reg)) x.score*=2;
   res.sort((a,b)=>b.score-a.score);
+  const ans=smartAnswer(ql,subj,res);
   const top=res.length?res[0].score:0;
   const shown=res.filter(x=>x.score>=top*.12).slice(0,40);
   const hs=hlSet(terms);
-  app.innerHTML=`<h1>תוצאות חיפוש: "${esc(q)}"</h1><p class="small">${shown.length?`${shown.length} תוצאות, מסודרות לפי ההתאמה הטובה ביותר לשאלה. לחיצה על תוצאה מעבירה למקום המדויק בתקנה.`:''}</p>`+
+  app.innerHTML=`<h1>תוצאות חיפוש: "${esc(q)}"</h1>`+answerHTML(ans)+`<p class="small">${shown.length?`${ans.length?'עוד תוצאות':shown.length+' תוצאות'}, מסודרות לפי ההתאמה הטובה ביותר לשאלה. לחיצה על תוצאה מעבירה למקום המדויק בתקנה.`:''}</p>`+
    (shown.length?shown.map(x=>`<a class="card res" href="${x.d.h}"><div class="k">${esc(x.d.k)}</div><div class="t">${hlText(x.d.t,hs)}</div>${x.d.text?`<div class="s">${bestSnip(x.d.text,hs,terms,idf)}</div>`:''}</a>`).join(''):'<div class="empty">לא נמצאו תוצאות. נסו לנסח אחרת או להשתמש במילה אחרת.</div>');
-  app.querySelectorAll('a.res').forEach(a=>a.addEventListener('click',e=>{
+  const hsA=new Set(); for(const t of terms) for(const [v,wt] of t.vars) if(wt>=.76&&v.length>=3&&(df.get(v)||0)<=N*.08) hsA.add(v);
+  app.querySelectorAll('.answer .body').forEach(el=>{pendingHL=hsA;applyHL(el);});
+  app.querySelectorAll('a.res,.answer a').forEach(a=>a.addEventListener('click',e=>{
     pendingHL=hs;
     if(a.getAttribute('href')===location.hash){e.preventDefault();document.getElementById('q').value='';route();}
   }));
   window.scrollTo(0,0);
+}
+
+// ---------- תשובה ישירה: נושא ההסבר המתאים לשאלה ----------
+const SUBJ_WORDS={
+  noise:['רעש','שמיעה','אודיומטריה','אודיוגרמה','אוזניים','דציבל','חירשות'],
+  radiation:['קרינה','רנטגן','רדיולוגיה','רדיואקטיבי','דוזימטר','דוזימטריה','מייננת'],
+  dust:['אסבסט','טלק','צורן','סיליקה','קוורץ','אבק','סיליקוזיס','אסבסטוזיס','מזותליומה'],
+  pest:['הדברה','ריסוס','מדביר','מדבירים','זרחנים','קרבמטים','כולינאסטרזה','תכשיר'],
+  crane:['עגורן','עגורנאי','עגורנאים','אתת','אתתים','מנוף','מנופאי'],
+  explosives:['פיצוץ','פיצוצים','נפץ','מפוצץ','מחסנאי','חציבה'],
+  lead:['עופרת','מצברים'],
+  mercury:['כספית'],
+  arsenic:['זרניך','ארסן'],
+  benzene:['בנזן'],
+  aromatic:['טולואן','קסילן','סטירן','ארומטי','ארומטיים','מפא'],
+  halogen:['הלוגני','הלוגניים','טריכלורואתילן','פרכלורואתילן','מתילן','מפה'],
+  vc:['ויניל','PVC'],
+  iso:['איזוציאנאט','איזוציאנאטים','TDI','MDI','פוליאוריתן'],
+  metals:['כרום','ניקל','קדמיום','קובלט','בריליום','מתקש','טונגסטן','כרומט','כרומטים'],
+  monitor:['BEI']
+};
+let SUBJ=null, TERMS_LAST=[];
+function subjIndex(){
+  if(SUBJ) return SUBJ; SUBJ={};
+  for(const r of REGS){const set=new Set();
+    for(const w of (SUBJ_WORDS[r.id]||[]).concat(htoks(r.short))) for(const [v,wt] of hvars(w)) if(wt>=.9&&v.length>=3&&!STOP.has(v)) set.add(v);
+    SUBJ[r.id]=set;}
+  return SUBJ;
+}
+function detectSubject(terms){
+  const idx=subjIndex(); const hits={};
+  for(const t of terms){ if(t.concept) continue;
+    for(const [rid,set] of Object.entries(idx)) if(t.vars.some(([v,wt])=>wt>=.7&&set.has(v))) hits[rid]=(hits[rid]||0)+1; }
+  const mx=Math.max(0,...Object.values(hits));
+  return mx?Object.keys(hits).filter(k=>hits[k]===mx):[];
+}
+const INTENTS=[
+  {q:/כל כמה|תדיר|תכיפ|מתי צריך|מתי עושים|מתי לבדוק|לוח זמנים|פעם ב|באיזו תדירות|בדיקה חוזרת|בדיקה ראשונית|מעקב|לשעבר|פרש|פרישה|עזב|גמלאי/, t:/לוח זמנים|^בדיקות רפואיות$|תדירות|הבדיקה הרפואית/},
+  {q:/איזה בדיק|אילו בדיק|איזו בדיק|מה כולל|מה בודקים|מה צריך לבדוק|מה לבדוק|סוגי בדיק|סוג בדיק|בדיקות דם|בדיקת דם|בדיקות מעבדה|BEI|צילום|תפקודי|ספירת דם|שתן/, t:/מה כוללת|הבדיקה הרפואית|מה שונה|BEI|^בדיקות רפואיות$/},
+  {q:/לא מתאים|אי.?התאמה|פסול|פסילה|להרחיק|הרחקה|מורחק|מתי אסור|אסור לעבוד|כשיר|הריון|בהריון|הרה|מניקה|גיל 18|נוער|קטין|מחלה|מחלות/, t:/אי-התאמה|קריטריונים|פסילה/},
+  {q:/מי נחשב|מיהו|על מי|מי צריך|למי|מי חייב|נחשב עובד|כמה שעות|חלה התקנה|התקנה חלה|אילו מתכות|אילו חומרים/, t:/מיהו|על מי|על מה התקנה חלה|אילו/},
+  {q:/ניטור|מדיד|סביבתי|ריכוז|דגימ|ציוד מגן|מסכה|אטמ|אוזניות|ניקוי|אמצעי|מניעה/, t:/ניטור|מניעה|חשיפה|חובות המעביד/},
+  {q:/פנקס|תיעוד|רישום|לשמור|שומרים|שמירה|כרטיס|הודעה|להודיע|לדווח|דיווח/, t:/תיעוד/},
+  {q:/הדרכה|הדרכות|להדריך/, t:/ניטור|מניעה|חובות המעביד|הדרכה/}
+];
+function smartAnswer(ql,subj,res){
+  const nq=hnorm(ql); const ints=INTENTS.filter(x=>x.q.test(nq)||x.q.test(ql));
+  if(!subj.length) return [];
+  if(!ints.length){ const idx=subjIndex(); const extra=TERMS_LAST.filter(t=>!t.concept&&!subj.some(rid=>t.vars.some(([v,wt])=>wt>=.7&&idx[rid].has(v)))); if(!extra.length) return []; }
+  const byH=new Map(res.map(x=>[x.d.h,x.score]));
+  const cands=[];
+  for(const rid of subj){const r=R[rid]; if(!r) continue;
+    r.topics.forEach((t,i)=>{ if(t.auto||!t.b) return;
+      const h=`#reg/${rid}/${i+1}`; let sc=byH.get(h)||0;
+      const im=ints.filter(x=>x.t.test(t.t)).length;
+      if(ints.length&&!im) return;
+      sc=sc+im*100;
+      cands.push({r,t,i,h,sc});});
+  }
+  if(!cands.length) return [];
+  cands.sort((a,b)=>b.sc-a.sc);
+  const out=[cands[0]];
+  if(cands[1]&&cands[1].sc>=cands[0].sc*.8&&cands[1].sc>0) out.push(cands[1]);
+  return out;
+}
+function answerHTML(ans){
+  if(!ans.length) return '';
+  const main=ans[0], more=ans.slice(1);
+  return `<p class="small answer-lead">התשובה המתאימה ביותר לשאלה:</p><article class="card topic answer"><h2><span class="num">${main.i+1}</span>${esc(main.r.short)} · ${esc(main.t.t)}</h2><div class="body">${main.t.b}</div><div class="answer-actions"><a class="btn primary" href="${main.h}">לנושא המלא, כולל לשון התקנה ←</a>${more.map(m=>`<a class="btn" href="${m.h}">גם רלוונטי: ${esc(m.r.short)} · ${esc(m.t.t)}</a>`).join('')}</div></article>`;
 }
 function hlText(txt,set){
   let out='',last=0; const re=new RegExp(TOKRE.source,'g'); let m;
