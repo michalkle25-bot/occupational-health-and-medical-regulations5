@@ -407,6 +407,7 @@ body[data-view="reg"] .pager .btn:not(.primary),body[data-view="full"] .secnav .
 .toc .toc-card:has(a.on){border-color:#c9ad6e}
 
 .groups .ghead.ghead-under{flex-direction:column;align-items:center;text-align:center;gap:9px;padding:4px 0 3px}
+
 mark.qhit{background:#fff3c4;color:inherit;border-radius:3px;padding:0 1px}
 
 #app .layout>.toc{top:calc(var(--toph,0px) + 12px);max-height:calc(100vh - var(--toph,0px) - 30px)}
@@ -835,7 +836,7 @@ function regView(id,topicIdx,sub){
   stopTopicSpy();
   const want=parseInt(topicIdx,10)||0;
   const existing=document.getElementById('regLayout');
-  if(existing&&existing.dataset.reg===id){showTopic(want||1,!sub);if(sub)goSub(want||1,sub);applyHL();return;}
+  if(existing&&existing.dataset.reg===id){showTopic(want||1,true);if(sub)goSub(want||1,sub);applyHL();return;}
   const full=FULL[id];
   let toc='<h4>נושאים בתקנה</h4>'+r.topics.map((t,i)=>`<div class="toc-card"><a href="#reg/${id}/${i+1}" data-t="${i+1}">${i+1}. ${esc(t.t)}</a>${tocSubs(id,t,i)}</div>`).join('')+'<!--TOCAUTO-->'+`<a href="#full/${id}" style="margin-top:8px;border-top:1px solid var(--line);padding-top:10px">📜 נוסח התקנה המלא</a>`;
   let h=`<section class="card reghead" style="--c:${r.color}">
@@ -870,9 +871,9 @@ function regView(id,topicIdx,sub){
   }));
   document.getElementById('allTog')?.addEventListener('click',e=>{const open=e.target.dataset.s!=='open';e.target.dataset.s=open?'open':'closed';e.target.textContent=open?'הסתרת לשון התקנה בכל הנושאים':'הצגת לשון התקנה בכל הנושאים';app.querySelectorAll('.quote').forEach(q=>q.classList.toggle('open',open));app.querySelectorAll('.tog').forEach(b=>b.textContent=open?'הסתרת לשון התקנה ▲':'הצגת לשון התקנה ▼');});
   const lay=document.getElementById('regLayout');
-  setupToc(lay,a=>{const n=parseInt(a.dataset.t||a.dataset.p,10);if(n){showTopic(n,!a.dataset.sub);if(a.dataset.sub)goSub(n,a.dataset.sub);return true;}});
+  setupToc(lay,a=>{const n=parseInt(a.dataset.t||a.dataset.p,10);if(n){showTopic(n,true);if(a.dataset.sub)goSub(n,a.dataset.sub);return true;}});
   showTopic(want||1,false);
-  if(sub){window.scrollTo(0,0);goSub(want||1,sub);}
+  if(sub){scrollToLayout(lay,true);goSub(want||1,sub);}
   else if(want) scrollToLayout(lay,true); else window.scrollTo(0,0);
   applyHL();
 }
@@ -918,13 +919,12 @@ function tocSubs(id,t,i){
   return refs.map(x=>`<a class="toc-sub" href="#reg/${id}/${i+1}/${esc(x)}" data-p="${i+1}" data-sub="${esc(x)}">${esc(subLabel(secOf(id,x)))}</a>`).join('');
 }
 function goSub(n,ref){
+  // הסעיף מסומן בתפריט ובכפתורי "קפיצה לסעיף"; העמוד נפתח בהסבר, לשון התקנה נשארת כפי שהייתה
   const art=document.getElementById('t'+n); if(!art) return;
   const lay=document.getElementById('regLayout');
   lay?.querySelectorAll('.toc a.toc-sub').forEach(l=>l.classList.toggle('cur',l.dataset.p===String(n)&&l.dataset.sub===ref));
-  const q=art.querySelector('.quote'); if(!q) return;
-  q.classList.add('open'); const tg=art.querySelector('.tog'); if(tg) tg.textContent='הסתרת לשון התקנה ▲';
-  const box=q.querySelector(`[data-sec="${CSS.escape(ref)}"]`); const el=box&&(box.querySelector('.sec')||box);
-  if(el) setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');},40);
+  app.querySelectorAll('.chip.picked').forEach(c=>c.classList.remove('picked'));
+  art.querySelector(`.chip[data-ref="${CSS.escape(ref)}"]`)?.classList.add('picked');
 }
 function expandTopics(){
   for(const r of REGS){
