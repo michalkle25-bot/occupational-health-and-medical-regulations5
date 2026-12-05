@@ -665,6 +665,150 @@ mark.qhit{background:#fff3c4;color:inherit;border-radius:3px;padding:0 1px}
     }
   }
 }
+
+/* ===== עיצוב 2026-12: גוון אדמה לכל קבוצה, כחול לבחירה, זהב לאייקוני קבוצה ===== */
+:root{--blue-grad:linear-gradient(to left,#3e5e70 0%,#4a6c7e 42%,#5d8194 74%,#7194a6 100%);--blue:#3e5e70;--night:#1F2A44;--gold:#B8902A;--gold-lt:#E9C46A;--cream:#F7F2E7;--nearwhite:#FCF9F3;--creamwhite:#FDFAF4;--peach-line:#F3D9C6;--peach-strong:#EDC7AC;--beige-line:#EAE0CE;--lawink:#2E2E2E;--brand:#3e5e70;--brand2:#5d8194;--ink:#1F2A44}
+[data-group="umbrella"]{--g-bg:#EDE5D4;--g-line:#DED1B6;--g-dk:#6B5A36}
+[data-group="metals"]{--g-bg:#E3E0DA;--g-line:#C9C3B9;--g-dk:#5A564F}
+[data-group="chem"]{--g-bg:#E5E9E0;--g-line:#C3CCB8;--g-dk:#515C46}
+[data-group="phys"]{--g-bg:#EFE3DC;--g-line:#D9BFB0;--g-dk:#6E4732}
+[data-group="cert"]{--g-bg:#E3DCD5;--g-line:#C3B7AC;--g-dk:#55483C}
+@media screen{
+body,body[data-view="reg"],body[data-view="full"]{background:#FBF8F2;color:var(--night)}
+.shell,body[data-view="reg"] .shell,body[data-view="full"] .shell{background:var(--cream)}
+/* סרגל צד ולשוניות עליונות */
+.rail,body[data-view="reg"] .rail,body[data-view="full"] .rail{background:var(--nearwhite);border:1px solid var(--beige-line)}
+.rail .brandmark{color:var(--night)}
+.rail a[data-nav],.rail button{background:var(--cream);color:var(--night)}
+.rail a[data-nav].active{background:var(--blue-grad);color:#fff}
+.site-top .nav{background:var(--nearwhite);border:1px solid var(--beige-line)}
+.site-top .nav a{color:var(--night);font-weight:500}
+.site-top .nav a.active{background:var(--blue-grad);color:#fff}
+.site-top .preview{color:var(--night)}
+.site-top .global-search input{background:#fff;border:1px solid var(--peach-strong);color:var(--night)}
+/* שער: חיפוש וטבלת השוואה */
+.bento>.searchpanel,.bento>.compare{background:var(--nearwhite);border:1.5px solid #E2AE8A}
+.bento>.searchpanel .round,.bento>.compare .round{width:46px;height:46px;background:linear-gradient(to left,#385465 0%,#436171 42%,#547485 74%,#668595 100%);color:#fff}
+.bento>.searchpanel .round svg,.bento>.compare .round svg{width:23px;height:23px;stroke-width:2.4}
+.bento>.searchpanel label{color:var(--night)}
+.bento>.searchpanel input{background:transparent;border:0;border-bottom:2px solid #E2AE8A;border-radius:0;padding:8px 2px 7px;margin-top:2px;color:var(--night)}
+.bento>.searchpanel input:focus{outline:none;border-bottom-color:#C98E68}
+.bento>.compare h2{color:var(--night)}
+.bento>.compare p{color:#4A5468}
+.section-title h2{color:var(--night)}
+.section-title p{color:var(--blue)}
+/* שער: קבוצות */
+.groups .group[data-group]{background:var(--g-bg);border-color:transparent}
+.groups .group[data-group] .ghead{flex-direction:column;align-items:center;text-align:center;gap:7px;padding:2px 0 4px}
+.groups .group[data-group] .ghead .round{width:58px;height:58px;background:var(--creamwhite);color:var(--gold)}
+.groups .group[data-group] .ghead .round svg{width:32px;height:32px;stroke-width:1.75}
+.groups .group[data-group] .ghead h3{color:var(--night)}
+.groups .group[data-group] .ghead small{display:block;color:var(--g-dk);margin-top:2px}
+.groups .group[data-group] .links{margin-top:6px}
+body[data-view="home"] .groups .group[data-group] .reg{background:var(--creamwhite);border:1px solid var(--peach-line);color:var(--night);font-weight:500}
+body[data-view="home"] .groups .group[data-group] .reg:hover{background:#fff;border-color:var(--peach-strong)}
+body[data-view="home"] .groups .group[data-group] .reg svg{color:var(--g-dk)}
+body[data-view="home"] .groups .group[data-group] .reg svg.rico{width:19px;height:19px}
+body[data-view="home"] .groups .group[data-group] .reg:is(:active,.selected){background:var(--blue-grad);border-color:#3e5e70;color:#fff}
+body[data-view="home"] .groups .group[data-group] .reg:is(:active,.selected) svg{color:#fff}
+.groups .group[data-group="phys"] .reg{flex-direction:row;align-items:center;gap:10px;padding:8px 12px}
+.groups .group[data-group="phys"] .reg svg{display:block}
+.groups .group[data-group="phys"] .reg .year{margin-inline-start:auto}
+/* עמוד חומר: הפתיחה */
+body[data-view="reg"] .reghead{background:var(--blue-grad);border:0;color:#fff;text-align:center;padding:26px 24px 22px}
+body[data-view="reg"] .reghead .crumbs{display:none}
+body[data-view="reg"] .reghead h1{flex-direction:column;justify-content:center;align-items:center;gap:10px;font-size:36px;font-weight:800;color:#fff;margin:0 0 6px}
+body[data-view="reg"] .reghead .reg-ico{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(233,196,106,.5);display:grid;place-items:center}
+body[data-view="reg"] .reghead[data-group] .reg-ico .reg-title-icon{width:42px;height:42px;color:var(--gold-lt);stroke-width:1.6}
+body[data-view="reg"] .reghead .fulltitle{color:rgba(255,255,255,.72);font-size:13.5px;margin:0 auto 16px;max-width:760px}
+body[data-view="reg"] .reghead .actions{justify-content:center}
+body[data-view="reg"] .reghead .actions .btn.primary{background:var(--cream);border-color:var(--cream);color:var(--night)}
+body[data-view="reg"] .reghead .actions .btn:not(.primary){background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff}
+/* עמוד חומר: ניווט צד (מחשב) */
+body[data-view="reg"] #regLayout .toc,body[data-view="full"] #fullLayout .toc{background:var(--nearwhite);border:1px solid var(--beige-line)}
+body[data-view="reg"] #regLayout .toc h4,body[data-view="full"] #fullLayout .toc h4{color:var(--night)}
+body[data-view="reg"] #regLayout .toc a,body[data-view="full"] #fullLayout .toc a{color:var(--night)}
+body[data-view="reg"] #regLayout .toc a:is(.on,:hover,:focus-visible),body[data-view="full"] #fullLayout .toc a:is(.on,:hover,:focus-visible){background:var(--blue-grad);color:#fff}
+body[data-view="reg"] #regLayout .toc .toc-card{background:var(--creamwhite);border:1px solid var(--peach-line);box-shadow:none}
+body[data-view="reg"] #regLayout .toc .toc-card:has(a.on){border-color:var(--peach-strong)}
+body[data-view="reg"] #regLayout .toc a.toc-sub.cur{color:var(--blue)}
+/* עמוד חומר: תיבת התוכן */
+body[data-view="reg"] #regLayout .topic{background:#fff;border:1px solid var(--g-line);border-radius:20px}
+body[data-view="reg"] #regLayout .topic .tsec{color:var(--g-dk);font-size:13px;font-weight:600;padding:16px 22px 0}
+body[data-view="reg"] #regLayout .topic>h2{background:transparent;color:var(--night);padding:4px 22px 0;margin:0 0 12px;font-size:21px;font-weight:700;align-items:center;border-radius:0}
+body[data-view="reg"] #regLayout .topic>h2>span{font-size:inherit;color:inherit}
+body[data-view="reg"] #regLayout .topic>h2 .topic-ico{width:26px;height:26px;color:var(--g-dk);flex:none}
+body[data-view="reg"] #regLayout .topic>.quote{background:transparent;border:0;box-shadow:none;padding:2px 0 0;margin-inline:22px}
+body[data-view="reg"] .law,body[data-view="full"] .law{color:var(--lawink)}
+body[data-view="reg"] .law .sh,body[data-view="full"] .law .sh{color:var(--g-dk)}
+body[data-view="reg"] .law .sh .n,body[data-view="full"] .law .sh .n{background:var(--g-bg);color:var(--g-dk)}
+body[data-view="reg"] .law .hdr,body[data-view="full"] .law .hdr{background:var(--g-bg);color:var(--night)}
+body[data-view="reg"] .law tr:first-child td,body[data-view="full"] .law tr:first-child td{background:var(--g-bg)}
+body[data-view="reg"] #regLayout .chip{background:var(--creamwhite);border:1px solid var(--peach-line);color:var(--night)}
+body[data-view="reg"] #regLayout .chip .cn{background:var(--g-bg);color:var(--g-dk)}
+/* אתר לאחיות: הסבר + לשון התקנה */
+body[data-view="reg"] #regLayout .topic .body{background:transparent;border:0;padding:0 2px;color:var(--night)}
+body[data-view="reg"] #regLayout .topic .body :is(p,li){color:var(--night)}
+body[data-view="reg"] #regLayout .topic .body h4{color:var(--g-dk)}
+body[data-view="reg"] #regLayout .topic .tip{background:var(--creamwhite);border:1px solid var(--peach-line);border-inline-start:4px solid var(--peach-strong)}
+body[data-view="reg"] #regLayout .topic .timeline div{background:var(--g-bg);border:1px solid var(--g-line)}
+body[data-view="reg"] #regLayout .topic .timeline div:nth-child(even){background:var(--creamwhite);border-color:var(--peach-line)}
+body[data-view="reg"] #regLayout .topic .timeline b{color:var(--night)}
+body[data-view="reg"] #regLayout .topic table.mini th{background:var(--g-bg);color:var(--night)}
+body[data-view="reg"] #regLayout .topic .src{background:transparent;border:0;border-top:1px solid var(--beige-line);border-radius:0;padding:12px 0 0;margin-top:16px;color:var(--g-dk)}
+body[data-view="reg"] #regLayout .topic .srch>span{color:var(--g-dk)}
+body[data-view="reg"] #regLayout .topic .source-icon{color:var(--g-dk)}
+body[data-view="reg"] #regLayout .topic .tog{background:var(--creamwhite);border:1px solid var(--peach-line);color:var(--night)}
+body[data-view="reg"] #regLayout .topic>.quote{background:var(--creamwhite);border:1px solid var(--peach-line);border-radius:14px;padding:10px 16px 12px;margin-top:8px}
+body[data-view="reg"] #regLayout .topic>.quote:not(.open){display:none}
+/* הקודם / הבא */
+body[data-view="reg"] #regLayout .pager .btn{background:var(--creamwhite);border:1px solid var(--peach-line);color:var(--night)}
+body[data-view="reg"] #regLayout .pager .btn:hover{background:#fff;border-color:var(--peach-strong)}
+body[data-view="reg"] #regLayout .pager .btn small{color:var(--g-dk);opacity:1}
+/* נוסח מלא */
+body[data-view="full"] .fullhead{background:var(--nearwhite);border:1px solid var(--beige-line)}
+body[data-view="full"] .fullhead h1{color:var(--night)}
+body[data-view="full"] .lawbox{background:#fff;border:1px solid var(--g-line)}
+body[data-view="full"] .findbar input{background:#fff;border:1px solid var(--peach-strong)}
+body[data-view="full"] .secnav .btn{background:var(--creamwhite);border:1px solid var(--peach-line);color:var(--night)}
+body[data-view="full"] .secnav .btn.primary{background:var(--blue-grad);border-color:#3e5e70;color:#fff}
+/* מושגי יסוד / הגדרות */
+#app .concepts .concept{background:var(--creamwhite);border:1px solid var(--peach-line)}
+#app .defcard .dterm{color:var(--night);font-weight:700}
+#app .concepts .concept>b{color:var(--night);font-weight:700}
+#app .defcard .dreg{color:var(--blue)}
+#app .dchip{background:var(--creamwhite);border:1px solid var(--peach-line);color:var(--night)}
+#app .dchip.on{background:var(--blue-grad);border-color:#3e5e70;color:#fff}
+#app .dfind input{background:#fff;border:1px solid var(--peach-strong)}
+/* טבלת השוואה */
+#app .surv-comparison .surv-head{background:var(--blue-grad);border:0}
+#app .surv-comparison thead th{background:var(--blue-grad);background-attachment:fixed;border-inline-end:1px solid rgba(255,255,255,.22)}
+#app .surv-comparison tbody th[data-group]{background:var(--g-bg);color:var(--night);border-inline-end:1px solid var(--beige-line);border-bottom:1px solid var(--cream)}
+#app .surv-comparison tbody th[data-group] .surv-reg-link,#app .surv-comparison tbody th[data-group] .name{color:var(--night)}
+#app .surv-comparison tbody th[data-group] .name svg{color:var(--g-dk);width:30px;height:30px}
+#app .surv-comparison tbody th[data-group] .ref{color:var(--g-dk)}
+#app .surv-comparison .surv-print{background:var(--blue-grad)}
+/* חיפוש ותשובה */
+body[data-view="search"] .topic.answer>h2{background:var(--blue-grad)}
+button.totop{background:var(--blue-grad)}
+}
+/* קרוסלת נושאים: בטלפון בלבד */
+.tcar{display:none}
+@media screen and (max-width:700px){
+body[data-view="reg"] #regLayout>.toc{display:none!important}
+body[data-view="reg"] .reghead .btn-win{display:none}
+body[data-view="reg"] .tcar{display:block;margin:0 0 14px}
+.tcar-track{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tcard{flex:0 0 auto;width:150px;min-height:80px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:10px 11px;border-radius:14px;background:var(--g-bg);border:1px solid var(--peach-line);color:var(--night);font-weight:700;font-size:13px;line-height:1.35;text-decoration:none}
+.tcard .tc-n{width:26px;height:26px;border-radius:50%;background:var(--creamwhite);color:var(--night);display:grid;place-items:center;font-size:12.5px;font-weight:700;flex:none}
+.tcar .tcard span{font-size:inherit}
+.tcard .tc-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tcard.on{background:var(--blue-grad);border-color:#3e5e70;color:#fff}
+.tcard.on .tc-n{background:var(--gold-lt);color:var(--night)}
+body[data-view="reg"] .reghead h1{font-size:30px}
+body[data-view="reg"] .reghead .reg-ico{width:66px;height:66px}
+body[data-view="reg"] .reghead[data-group] .reg-ico .reg-title-icon{width:36px;height:36px}
+}
 </style>
 </head>
 <body>
@@ -997,9 +1141,18 @@ const FULL = {"monitor": {"title": "תקנות הבטיחות בעבודה (ני
 (function(){
 const app=document.getElementById('app');
 const icons={grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',book:'<path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1v15"/>',compare:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/>',external:'<path d="M8 5H5v14h14v-3M12 5h7v7M19 5l-9 9"/>',arrow:'<path d="M19 12H5m6-6-6 6 6 6"/>',layers:'<path d="M12 2.8 4.5 5.8v5.7c0 4.8 3.2 8.9 7.5 9.8 4.3-.9 7.5-5 7.5-9.8V5.8L12 2.8Z" fill="currentColor" fill-opacity=".11"/><path d="M7.8 12h2.1l1.2-2.6 1.8 5.2 1.3-2.6h2"/>',metal:'<polygon points="12,2.8 19.5,7.2 19.5,16.8 12,21.2 4.5,16.8 4.5,7.2" fill="currentColor" fill-opacity=".11"/><polygon points="12,7.2 16,9.6 16,14.4 12,16.8 8,14.4 8,9.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>',chem:'<path d="M12 3.2C12 3.2 6.8 9.2 6.8 13.6a5.2 5.2 0 1 0 10.4 0C17.2 9.2 12 3.2 12 3.2Z" fill="currentColor" fill-opacity=".12"/><circle cx="10.2" cy="14.3" r="1.4"/><circle cx="14.2" cy="12.2" r="1.1"/><path d="M11.4 13.6 13.2 12.7"/>',wave:'<path d="M2.5 11.2h1.3M20.2 11.2h1.3"/><path d="M3.8 10.2c0-1.8 1.5-3.2 3.3-3.2h9.8c1.8 0 3.3 1.4 3.3 3.2v3.3c0 1.9-1.5 3.5-3.4 3.5h-1.8c-1.1 0-2.1-.6-2.6-1.6l-.4-.8-.4.8c-.5 1-1.5 1.6-2.6 1.6H7.2c-1.9 0-3.4-1.6-3.4-3.5v-3.3Z" fill="currentColor" fill-opacity=".12"/><path d="M6.8 10.4 8.6 9.3M14.2 10.4 16 9.3"/>',headphones:'<path d="M2.5 11.2h1.3M20.2 11.2h1.3"/><path d="M3.8 10.2c0-1.8 1.5-3.2 3.3-3.2h9.8c1.8 0 3.3 1.4 3.3 3.2v3.3c0 1.9-1.5 3.5-3.4 3.5h-1.8c-1.1 0-2.1-.6-2.6-1.6l-.4-.8-.4.8c-.5 1-1.5 1.6-2.6 1.6H7.2c-1.9 0-3.4-1.6-3.4-3.5v-3.3Z" fill="currentColor" fill-opacity=".12"/><path d="M6.8 10.4 8.6 9.3M14.2 10.4 16 9.3"/>',cert:'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" fill="currentColor" fill-opacity=".12"/><path d="m9 12 2 2 4-4"/>'};const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.arrow}</svg>`;
-const regulationGroupIcons={umbrella:'layers',metals:'metal',chem:'chem',phys:'wave',cert:'cert'};
+const regulationGroupIcons={umbrella:'layers',metals:'flame',chem:'chem',phys:'headset',cert:'cert'};
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));document.getElementById('railSearch').onclick=()=>{const q=document.getElementById('q');q.focus();q.scrollIntoView({block:'center',behavior:'smooth'});};
 const R=Object.fromEntries(REGS.map(r=>[r.id,r]));
+Object.assign(icons,{"flame": "<path d=\"M12 3c1 3.6 5.2 5.6 5.2 10.2a5.2 5.2 0 0 1-10.4 0c0-2.7 1.4-4.3 2.7-5.6.2 1.9 1 3 2.3 3.5C12.5 9 11.6 6.1 12 3Z\" fill=\"currentColor\" fill-opacity=\".12\"/>", "headset": "<path d=\"M4 15v-3a8 8 0 0 1 16 0v3\"/><rect x=\"3\" y=\"14\" width=\"4.5\" height=\"6.5\" rx=\"1.5\" fill=\"currentColor\" fill-opacity=\".12\"/><rect x=\"16.5\" y=\"14\" width=\"4.5\" height=\"6.5\" rx=\"1.5\" fill=\"currentColor\" fill-opacity=\".12\"/>", "testtube": "<path d=\"M8.5 3.5h7M10 3.5V17a2 2 0 0 0 4 0V3.5M10 11h4\"/>", "battery": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 7V5h3v2M14 7V5h3v2M6.5 13h3M15.5 11.5v3M14 13h3\"/>", "thermo": "<path d=\"M10 14.3V5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0Z\"/><path d=\"M12 9.5v6.5\"/>", "chip": "<rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect x=\"10\" y=\"10\" width=\"4\" height=\"4\"/><path d=\"M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4\"/>", "wrench": "<path d=\"M14.7 6.3a4 4 0 0 0-5.3 5.2l-5.8 5.8a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.4-.5-.5-2.4Z\"/>", "hexa": "<polygon points=\"12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5\"/><circle cx=\"12\" cy=\"12\" r=\"3.6\"/>", "circles": "<circle cx=\"8\" cy=\"9\" r=\"4\"/><circle cx=\"16\" cy=\"9\" r=\"4\"/><circle cx=\"12\" cy=\"16\" r=\"4\"/>", "flask": "<path d=\"M9 3h6M10 3v6L4.8 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 9V3M7.5 15h9\"/>", "cylinder": "<ellipse cx=\"12\" cy=\"6\" rx=\"6\" ry=\"2.5\"/><path d=\"M6 6v12c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6\"/>", "spray": "<rect x=\"6\" y=\"10\" width=\"7\" height=\"11\" rx=\"1.5\"/><path d=\"M8 10V7h3v3M11 7h2M16.5 5h.01M19.5 4h.01M19.5 7h.01M16.5 8h.01M19.5 10h.01\"/>", "plant": "<path d=\"M12 21v-9M12 12C12 7 8 5 4 5c0 4 3 7 8 7ZM12 14.5c0-4 3-6 7-6 0 4-3 6-7 6Z\"/>", "volume": "<path d=\"M4 9.5h3.5L12 6v12l-4.5-3.5H4Z\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/>", "radio": "<circle cx=\"12\" cy=\"12\" r=\"1.3\"/><path d=\"M10.55 9.49L7.7 4.55A8.6 8.6 0 0 1 16.3 4.55L13.45 9.49A2.9 2.9 0 0 0 10.55 9.49ZM14.9 12L20.6 12A8.6 8.6 0 0 1 16.3 19.45L13.45 14.51A2.9 2.9 0 0 0 14.9 12ZM10.55 14.51L7.7 19.45A8.6 8.6 0 0 1 3.4 12L9.1 12A2.9 2.9 0 0 0 10.55 14.51Z\"/>", "wind": "<path d=\"M3 8.5h10a2.8 2.8 0 1 0-2.8-2.8M3 12.5h15a2.8 2.8 0 1 1-2.8 2.8M3 16.5h7\"/>", "crane": "<path d=\"M6 21V5M6 5l12 3M6 8.5h12M17 8.5v5M15.5 13.5h3v3h-3ZM3 21h6M6 5l3 3.5\"/>", "bolt": "<path d=\"M13 3 5 13.5h6L10 21l8-10.5h-6Z\"/>", "scroll": "<path d=\"M7 4.5h10a2 2 0 0 1 2 2v13l-3-2-2 2-2-2-2 2-2-2-3 2v-13a2 2 0 0 1 2-2Z\"/><path d=\"M9 9h6M9 12.5h4\"/>", "table": "<rect x=\"3.5\" y=\"4.5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10\"/>", "bookmark": "<path d=\"M6.5 3.5h11v17l-5.5-4-5.5 4Z\"/>", "archive": "<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"4.5\" rx=\"1\"/><path d=\"M5 8.5v10a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-10M10 12.5h4\"/>", "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>", "scale": "<path d=\"M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a3 3 0 0 0 5 0ZM19 7l-2.5 6a3 3 0 0 0 5 0Z\"/>", "bell": "<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15Z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>", "ban": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"m6 6 12 12\"/>", "userx": "<circle cx=\"10\" cy=\"8\" r=\"3.5\"/><path d=\"M3.5 20c0-3.6 2.9-6 6.5-6 1.3 0 2.5.3 3.5.9M16 15l5 5M21 15l-5 5\"/>", "idcard": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"8.5\" cy=\"11\" r=\"2\"/><path d=\"M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4M14 13.5h3\"/>", "notebook": "<path d=\"M6 3.5h11.5A1.5 1.5 0 0 1 19 5v14a1.5 1.5 0 0 1-1.5 1.5H6Z\"/><path d=\"M6 3.5v17M4 7.5h3.5M4 12h3.5M4 16.5h3.5M10 8h6M10 11.5h5\"/>", "chart": "<path d=\"M3.5 20.5h17M5.5 16l4-5 3.5 3 5.5-7\"/><circle cx=\"18.5\" cy=\"7\" r=\"1\"/>", "steth": "<path d=\"M6 3.5v5a4 4 0 0 0 8 0v-5M4.5 3.5h3M12.5 3.5h3M10 12.5V15a4.5 4.5 0 0 0 9 0v-1.5\"/><circle cx=\"19\" cy=\"11.5\" r=\"2\"/>", "shield": "<path d=\"M12 3 5 6v5.5c0 4.4 3 8.2 7 9.5 4-1.3 7-5.1 7-9.5V6Z\"/><path d=\"m9 12 2 2 4-4\"/>", "fan": "<circle cx=\"12\" cy=\"12\" r=\"1.8\"/><path d=\"M12 10.2C11 6.5 12.5 3.5 15 4c2 .4 1.5 3.6-1.6 6.6M13.6 12.9c3.7 1 5.6 3.8 3.9 5.6-1.4 1.6-4-.4-5-4.6M10.4 12.9c-2.7 2.7-6 3-6.6.6-.5-2 2.4-3.3 6.6-2.4\"/>", "alert": "<path d=\"M12 3.5 21 19.5H3Z\"/><path d=\"M12 10v4M12 17h.01\"/>", "sign": "<rect x=\"4\" y=\"3.5\" width=\"16\" height=\"11\" rx=\"1.5\"/><path d=\"M12 14.5v6M8.5 20.5h7M8 7.5h8M8 10.5h5\"/>", "present": "<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"11\" rx=\"1.5\"/><path d=\"M12 15v3M8 21l4-3 4 3M7.5 11l3-3 2 2 3.5-3.5\"/>", "gauge": "<path d=\"M4 17a8 8 0 1 1 16 0\"/><path d=\"m12 17 4-5\"/><circle cx=\"12\" cy=\"17\" r=\"1.2\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "building": "<rect x=\"4\" y=\"3.5\" width=\"10\" height=\"17\" rx=\"1\"/><path d=\"M14 9.5h5.5a.5.5 0 0 1 .5.5v10.5h-6M7 7.5h1.5M10 7.5h1.5M7 11h1.5M10 11h1.5M7 14.5h1.5M10 14.5h1.5M3 20.5h18\"/>", "doc": "<path d=\"M6 3.5h8l4 4v13H6Z\"/><path d=\"M14 3.5v4h4M9 12h6M9 15.5h6\"/>"});
+const REG_ICO={monitor:'testtube',lead:'battery',mercury:'thermo',arsenic:'chip',metals:'wrench',benzene:'hexa',aromatic:'circles',halogen:'flask',vc:'cylinder',iso:'spray',pest:'plant',noise:'volume',radiation:'radio',dust:'wind',crane:'crane',explosives:'bolt'};
+const iconC=(n,c)=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${icons[n]||icons.doc}</svg>`;
+// לכל נושא בתוך התקנה: אייקון לפי תוכן הנושא
+const TOPIC_ICO=[[/^פתיח/,'scroll'],[/מושגי|מה התקנה|מה בתקנות/,'book'],[/מה שונה/,'compare'],[/לוח זמנים|תדירות|תכיפות/,'calendar'],[/^תיעוד|תיעוד/,'notebook'],[/אי-התאמה|קריטריונים/,'userx'],[/^איסור/,'ban'],[/מיהו|על מי|על מה|^אילו/,'target'],[/BEI|מנות גבוליות|ערכי החשיפה/,'gauge'],[/ניטור/,'chart'],[/בדיקה|בדיקות/,'steth'],[/מפוצץ|ממונה/,'cert'],[/^תוספת/,'table'],[/^פרק/,'bookmark'],[/הגדרות|פרשנות/,'book'],[/ביטול/,'archive'],[/^תחילה$|מעבר/,'calendar'],[/שמירת דינים/,'scale'],[/חירום/,'alert'],[/הודעה|הודעת|דיווח|פרסום/,'bell'],[/איסור/,'ban'],[/אי התאמה|פסילה|ועדה רפואית|ערר/,'userx'],[/כרטיס/,'idcard'],[/פנקס|רישום/,'notebook'],[/סביבתי|ניטור|מעבדה|בקרה|מדידה/,'chart'],[/רפואי|^בדיקה$/,'steth'],[/ציוד מגן|בגדי/,'shield'],[/גיהות|יניקה|זהירות|נהלי עבודה/,'fan'],[/הדרכ|אימון/,'present'],[/שילוט|שלטים|סימון|אחסון|איחסון|טלטול/,'sign'],[/הסמכה|תעודת/,'cert'],[/עגורן|הרמה|איתות/,'crane'],[/חשיפה|חשיפת|הסיכון|ערכי/,'gauge'],[/תחולה|חלות|פטור|סייג/,'target'],[/מעביד|מעסיק|חובות/,'building'],[/קרינה/,'radio'],[/אסבסט|אבק/,'wind']];
+function splitTitle(t){let m=t.match(/^(תקנה [^·]+?) · (.+)$/);if(m)return[m[1],m[2]];m=t.match(/^(תוספת [^–]+?) – (.+)$/);if(m)return[m[1],m[2]];m=t.match(/^(פרק [^:]+):\s*(.+)$/);if(m)return[m[1],m[2]];return['',t];}
+function topicIcon(t){const s=splitTitle(t);const pre=s[0];if(/^תוספת/.test(pre||t))return 'table';if(/^פרק/.test(pre))return 'bookmark';for(const [re,n] of TOPIC_ICO)if(re.test(s[1]))return n;return 'doc';}
+const GROUP_OF=id=>(R[id]||{}).group||'';
+
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
 
@@ -1040,10 +1193,10 @@ function home(){
   let h=`<section class="bento"><div class="panel hero"><div class="hero-photo"><img alt="ציוד מיגון אישי בגיהות תעסוקתית – אוזניות מגן, משקפי מגן וכפפות עבודה" src="hero-ppe.jpg"></div><div class="content"><div class="eyebrow">מרכז ידע ברפואה תעסוקתית</div><h1><span class="hero-line-1">תקנות הפיקוח הרפואי</span><span class="hero-line-2">בגיהות תעסוקתית</span></h1><div class="hero-rule" aria-hidden="true"></div><button class="pill" id="browseRegs">עיון בתקנות ${icon('arrow')}</button></div></div><div class="panel searchpanel"><div class="round">${icon('search')}</div><div class="inputwrap"><label for="q">חיפוש לפי שם תקנה, גורם חשיפה או תוכן</label><div id="homeSearchDock"></div></div></div><a class="panel compare" href="#compare"><div><h2>טבלת השוואה</h2><p>מעבר מהיר לטבלת השוואה בין התקנות</p></div><div class="round">${icon('arrow')}</div></a></section><div class="section-title" id="groupanchor"><h2>לפי קבוצות חשיפה</h2><p>כל התקנות במקום אחד</p></div><section class="groups">`;
   const groupIcons=regulationGroupIcons;
   for(const g of GROUPS){const list=REGS.filter(r=>r.group===g.id);
-    const gIco=`<div class="round">${icon(g.id==='phys'?'headphones':groupIcons[g.id])}</div>`, gTxt=`<div><h3>${esc(g.name)}</h3><small>${g.id==='umbrella'?'ניטור וערכי חשיפה':list.length+' תקנות'}</small></div>`;
+    const gIco=`<div class="round">${icon(groupIcons[g.id])}</div>`, gTxt=`<div><h3>${esc(g.name)}</h3><small>${g.id==='umbrella'?'ניטור וערכי חשיפה':list.length+' תקנות'}</small></div>`;
     const gCount=`<small>${g.id==='umbrella'?'ניטור וערכי חשיפה':list.length+' תקנות'}</small>`;
-    h+=`<article class="panel group"><div class="ghead${g.id==='phys'?' ghead-under':''}">${g.id==='phys'?`<h3>${esc(g.name)}</h3>${gIco}${gCount}`:gIco+gTxt}</div><div class="links">`;
-    for(const r of list)h+=`<a class="reg${selectedReg===r.id?' selected':''}" href="#reg/${r.id}" title="${esc(r.tagline)}"><span>${esc(r.short)}</span><span class="year"></span>${icon('arrow')}</a>`;
+    h+=`<article class="panel group" data-group="${g.id}"><div class="ghead">${gIco+gTxt}</div><div class="links">`;
+    for(const r of list)h+=`<a class="reg${selectedReg===r.id?' selected':''}" href="#reg/${r.id}" title="${esc(r.tagline)}">${iconC(REG_ICO[r.id],'rico')}<span>${esc(r.short)}</span><span class="year"></span>${icon('arrow')}</a>`;
     h+='</div></article>';
   }
   h+='</section>';
@@ -1077,11 +1230,11 @@ function regView(id,topicIdx,sub){
   let toc='<h4>נושאים בתקנה</h4>'+r.topics.map((t,i)=>`<div class="toc-card"><a href="#reg/${id}/${i+1}" data-t="${i+1}">${i+1}. ${esc(t.t)}</a>${tocSubs(id,t,i)}</div>`).join('')+'<!--TOCAUTO-->'+`<a href="#full/${id}" style="margin-top:8px;border-top:1px solid var(--line);padding-top:10px">📜 נוסח התקנה המלא</a>`;
   let h=`<section class="card reghead" data-group="${r.group}" style="--c:${r.color}">
     <div class="crumbs"><a href="#home">כל התקנות</a> › ${esc(GROUPS.find(g=>g.id===r.group).name)}</div>
-    <h1><svg class="reg-title-icon" viewBox="0 0 24 24" aria-hidden="true">${id==='noise'?'<path d="M3.5 15V10a8.5 8.5 0 0 1 17 0v5M5.5 10v3M18.5 10v3"/><rect x="2" y="12" width="6" height="9" rx="2"/><rect x="16" y="12" width="6" height="9" rx="2"/><path d="M6 13v7M18 13v7"/>':icons[regulationGroupIcons[r.group]]}</svg>${esc(r.short)}</h1>
+    <h1><span class="reg-ico">${iconC(REG_ICO[id],'reg-title-icon')}</span><span>${esc(r.short)}</span></h1>
     <div class="fulltitle">${esc(full.title)}</div>
-    <div class="facts">${r.facts.map(f=>`<div class="fact"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}</div>
-    <div class="actions"><a class="btn primary" href="#full/${id}">📜 פתיחת נוסח התקנה המלא</a><a class="btn" href="#full/${id}" target="_blank" rel="noopener">↗ בחלון נפרד</a><button class="btn" id="allTog" data-s="open">הסתרת לשון התקנה בכל הנושאים</button></div>
+    <div class="actions"><a class="btn primary" href="#full/${id}">📜 פתיחת נוסח התקנה המלא</a><a class="btn btn-win" href="#full/${id}" target="_blank" rel="noopener">↗ בחלון נפרד</a></div>
   </section>
+  <!--TCAR-->
   <div class="layout" id="regLayout" data-reg="${id}"><aside class="card toc" style="--c:${r.color}">${tocToggle('נושאים בתקנה')}<div class="toc-list">${toc}</div></aside><div>`;
   const used=new Set(); r.topics.forEach(t=>(t.refs||[]).forEach(x=>used.add(x)));
   const rest=full.secs.filter(x=>!used.has(x.id)&&(x.lines.length||x.hdr)&&!x.skip);
@@ -1091,12 +1244,13 @@ function regView(id,topicIdx,sub){
     const chips=refs.map(x=>`<button class="chip" data-ref="${esc(x)}" data-k="${i}" title="מעבר לסעיף">${refChip(id,x)}</button>`).join('');
     const law=refs.map(x=>`<div data-sec="${esc(x)}">${renderSec(secOf(id,x))}</div>`).join('');
     h+=`<article class="card topic" id="t${i+1}" style="--c:${r.color}">
-      <h2><span class="num">${i+1}</span>${esc(t.t)}</h2>
+      ${(()=>{const s=splitTitle(t.t);let pre=s[0];if(!pre){const nums=refs.map(x=>secOf(id,x)).filter(z=>z&&z.num).map(z=>z.num);if(nums.length)pre=(nums.length>1?'תקנות ':'תקנה ')+nums.slice(0,5).join(', ')+(nums.length>5?'…':'');}return `<div class="tsec">${esc(pre)}</div><h2>${iconC(topicIcon(t.t),'topic-ico')}<span>${esc(s[1])}</span></h2>`;})()}
       ${t.b?`<div class="body">${t.b}</div>`:''}
       ${refs.length?`<div class="src"><div class="srch"><span><svg class="source-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v14"/></svg>לשון התקנה המלאה לנושא זה${refs.length>1?' · קפיצה לסעיף:':''}</span><button class="tog" data-k="${i}">הסתרת לשון התקנה ▲</button></div>${refs.length>1&&!t.auto?`<div class="chips">${chips}</div>`:''}</div><div class="quote open" id="q${i}"><div class="law">${law}</div></div>`:''}
       ${pager(id,topics,i)}
     </article>`;
   });
+  h=h.replace('<!--TCAR-->',`<nav class="tcar" aria-label="נושאי התקנה"><div class="tcar-track">${topics.map((t,i)=>`<a class="tcard" href="#reg/${id}/${i+1}" data-t="${i+1}"><span class="tc-n">${i+1}</span><span class="tc-t">${esc(splitTitle(t.t)[1])}</span></a>`).join('')}</div></nav>`);
   h=h.replace('<!--TOCAUTO-->', rest.length?`<a href="#reg/${id}/${topics.length}" data-t="${topics.length}">${topics.length}. שאר סעיפי התקנה</a>`:'');
   h+='</div></div>';
   app.innerHTML=h;
@@ -1217,7 +1371,8 @@ function tocSync(lay,cur){
 function topH(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--toph'))||0;}
 function setTopH(){const h=document.querySelector('header.site-top');const v=h&&getComputedStyle(h).position==='sticky'?h.offsetHeight:0;document.documentElement.style.setProperty('--toph',v+'px');}
 function scrollToLayout(lay,force){
-  const top=lay.getBoundingClientRect().top+scrollY-12-topH();
+  const car=document.querySelector('.tcar'); const tgt=(car&&car.offsetParent!==null&&lay.id==='regLayout')?car:lay;
+  const top=tgt.getBoundingClientRect().top+scrollY-12-topH();
   if(force||scrollY>top+2) window.scrollTo({top:Math.max(0,top),behavior:force?'auto':'smooth'});
 }
 function showTopic(n,scroll){
@@ -1228,6 +1383,7 @@ function showTopic(n,scroll){
   let cur=null;
   lay.querySelectorAll('.toc a[data-t]').forEach(l=>{const on=l.dataset.t===String(n);l.classList.toggle('on',on);if(on){l.setAttribute('aria-current','location');cur=l;}else l.removeAttribute('aria-current');});
   lay.querySelectorAll('.toc a.toc-sub.cur').forEach(l=>l.classList.remove('cur'));
+  document.querySelectorAll('.tcar .tcard').forEach(c=>{const on=c.dataset.t===String(n);c.classList.toggle('on',on);if(on){c.setAttribute('aria-current','location');const tr=c.parentElement,cr=c.getBoundingClientRect(),trr=tr.getBoundingClientRect();tr.scrollBy({left:(cr.left+cr.width/2)-(trr.left+trr.width/2)});}else c.removeAttribute('aria-current');});
   closeToc(lay.querySelector('.toc'));
   tocSync(lay,cur);
   if(scroll) scrollToLayout(lay,false);
@@ -1239,7 +1395,7 @@ function fullView(id,sec){
   if(existing&&existing.dataset.reg===id){ if(sec) goSec(sec,true,true); else window.scrollTo({top:0,behavior:'smooth'}); return; }
   stopTopicSpy();
   const toc=f.secs.filter(s=>s.id!=='p').map(s=>`<a href="#full/${id}/${esc(s.id)}" data-s="${esc(s.id)}" style="${s.hdr?'font-weight:700;margin-top:6px':''}">${s.num?esc(s.num)+'. ':''}${esc(s.title||'')}</a>`).join('');
-  app.innerHTML=`<section class="card fullhead" style="border-top:6px solid ${r.color}">
+  app.innerHTML=`<section class="card fullhead" style="border-top:6px solid var(--g-dk)">
     <div><div class="crumbs"><a href="#home">כל התקנות</a> › <a href="#reg/${id}">${esc(r.short)}: הסבר</a> › נוסח מלא</div>
     <h1>${esc(f.title)}</h1><div class="small">נוסח מלא ומעודכן לפי הקובץ שהועלה. היסטוריית התיקונים הוסרה.</div></div>
     <div class="findbar"><input id="find" type="search" placeholder="חיפוש בתוך התקנה"><button class="btn" id="fprev">▲</button><button class="btn" id="fnext">▼</button><span class="cnt" id="fcnt"></span><a class="btn" href="#reg/${id}">← להסבר</a></div>
@@ -1310,6 +1466,7 @@ function concepts(){
 function compare(){
   if(location.hash!=='#compare/previous'){
     app.innerHTML=document.getElementById('surveillanceComparisonTemplate').innerHTML;
+    app.querySelectorAll('.surv-comparison tbody th[scope="row"]').forEach(th=>{const a=th.querySelector('a.surv-reg-link');const rid=a&&(a.getAttribute('href')||'').split('/')[1];if(!R[rid])return;th.dataset.group=R[rid].group;const sv=th.querySelector('.name svg');if(sv)sv.innerHTML=icons[REG_ICO[rid]];});
     window.scrollTo(0,0);
     return;
   }
@@ -1536,6 +1693,7 @@ function snip(txt,j,n){const a=Math.max(0,j-60),b=Math.min(txt.length,j+n+90);re
 function route(){
   const h=decodeURIComponent(location.hash.replace(/^#/,''))||'home'; const p=h.split('/');
   dockSearch(); document.body.dataset.view=p[0];
+  if((p[0]==='reg'||p[0]==='full')&&R[p[1]]) document.body.dataset.group=R[p[1]].group; else delete document.body.dataset.group;
   if(p[0]!=='full') stopTopicSpy();
   document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.dataset.nav===p[0]||(p[0]!=='concepts'&&p[0]!=='compare'&&a.dataset.nav==='home');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
   if(p[0]==='reg') {selectedReg=p[1];regView(p[1],p[2],p[3]);}
